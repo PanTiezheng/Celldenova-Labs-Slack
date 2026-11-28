@@ -177,9 +177,26 @@
 具体要求：
 
 1. 用 headless Chrome（或同等工具）把填好的 HTML 打成单页 A4 PDF。
-2. 走 Slack 文件上传流程（先取 upload URL，再 POST 文件字节，再 complete），把 PDF 分享到**当前对话所在频道的同一条线程**。
+2. 走 **Slack MCP** 文件上传流程（`slack_get_file_upload_url` → POST 文件字节 → `slack_complete_file_upload`），把 PDF 分享到**当前对话所在频道的同一条线程**。
 3. 上传时附一句简短说明：发票编号、应付金额、币种；需要财务确认的差异也写在这句或紧随其后的回复里。
 4. `channel_id` 用当前线程所在频道；`thread_ts` 用触发任务的父消息时间戳。不要另开顶层消息，除非调用方明确要求。
 5. 用户明确说「先不要传」「不要上传」时，可以跳过本次上传，但不得把「只贴链接」当成默认做法。
+
+### 上传失败时先自检（不要误判成「频道没加机器人」）
+
+Cloud Agent 里有两套 Slack 通路，**不是同一个应用**：
+
+| 通路 | 用途 | 典型能力 |
+| --- | --- | --- |
+| Cursor Slack Tools | 从 Slack 拉起的 agent 对话 | 读写触发线程、发文字；**不能**走 `files.getUploadURLExternal` 挂 PDF |
+| Slack MCP（`slack_*` 上传工具） | 文件上传与通用 Slack API | 才能把 PDF 挂到频道；绑定的是**启动人自己的 Slack MCP 登录** |
+
+若 Cursor 机器人能往 `#tools_integration`（例如 `C0CJYG9060K`）发文字，但 `slack_complete_file_upload` / 搜索频道报「找不到频道」：
+
+1. 先对 Slack MCP 调用 `slack_list_user_channels`。
+2. 若结果里只有别的工作区频道（例如 `#general` / `#random` / `#seleno-dope`），而没有 CellDenova Labs 的 `#tools_integration`、`#reimbursement-application`，则根因是 **Slack MCP 登错了工作区**，不是频道 ID 错，也不是「把 Cursor 机器人再加进频道」能修好。
+3. 请用户在 Cursor → Settings → MCP → Slack：**断开后重新授权**，在 Slack 授权页选择 **CellDenova Labs**（不是其它个人/旧工作区）。Slack 连接一次通常只绑一个工作区，后授权的会覆盖先前的。
+4. 重连后再跑 `slack_list_user_channels` / `slack_search_channels`，应能看到 `tools_integration`；然后再上传 PDF。
+5. 只有确认 MCP 已在 CellDenova Labs、且该用户还不在目标私有频道时，才请用户把 **Slack MCP 对应的那套应用/用户** 拉进频道——不要把「Cursor 机器人」和「Slack MCP」混为一谈。
 
 未把 PDF 挂到消息列回复里，就不得声称发票已交付。
