@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>CDL 报销发票 {{invoice_no}}</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+    color: #1c2430;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .page { width: 186mm; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2.5px solid #0f2744;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-kicker {
+    letter-spacing: 0.14em;
+    font-size: 9px;
+    color: #8a6a2f;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #0f2744;
+    font-weight: 700;
+  }
+  .subhead { margin-top: 2px; color: #3d4b5c; font-size: 11px; }
+  .meta { text-align: right; font-size: 10.5px; line-height: 1.55; }
+  .meta b { color: #0f2744; font-weight: 700; }
+  .banner {
+    background: #f4f1e8;
+    color: #6b5420;
+    border: 1px solid #e4d7b4;
+    padding: 6px 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card {
+    border: 1px solid #d7dee8;
+    border-radius: 4px;
+    padding: 7px 9px;
+    min-height: 78px;
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7785;
+    font-weight: 700;
+  }
+  .card .name { font-size: 13px; font-weight: 700; color: #0f2744; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    background: #0f2744;
+    color: #fff;
+    font-weight: 600;
+    font-size: 9.5px;
+    padding: 5px 6px;
+  }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td {
+    vertical-align: top;
+    padding: 6px 6px;
+    border-bottom: 1px solid #e4e9f0;
+    font-size: 10px;
+  }
+  tr:nth-child(even) td { background: #f7f9fb; }
+  .muted { color: #5c6b7a; font-size: 9.5px; }
+  .totals {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 8px;
+  }
+  .notes { font-size: 9.5px; color: #3d4b5c; }
+  .notes ol { margin: 4px 0 0; padding-left: 16px; }
+  .notes li { margin-bottom: 3px; }
+  .sum {
+    border: 1px solid #d7dee8;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sum row, .sum .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-bottom: 1px solid #e4e9f0;
+  }
+  .sum .row:last-child { border-bottom: 0; }
+  .sum .due {
+    background: #0f2744;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  footer {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .sign {
+    border-top: 1px solid #c5ced8;
+    padding-top: 4px;
+    min-height: 42px;
+    font-size: 9.5px;
+    color: #5c6b7a;
+  }
+  .sign strong { display: block; color: #1c2430; font-size: 10.5px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="brand-kicker">{{payer_name}} · Accounts payable</div>
+      <h1>费用报销发票</h1>
+      <div class="subhead">Expense reimbursement invoice</div>
+    </div>
+    <div class="meta">
+      <div>发票编号 Invoice no. <b>{{invoice_no}}</b></div>
+      <div>开具日期 Issue date <b>{{issue_date}}</b></div>
+      <div>币种 Currency <b>{{currency_label}}</b></div>
+      <div>状态 Status <b>{{status_label}}</b></div>
+    </div>
+  </header>
+
+  <div class="banner">
+    {{banner_zh}}
+    {{banner_en}}
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>收款人 Claimant</h2>
+      <div class="name">{{claimant_name}}</div>
+      <div>{{claimant_payment_zh}}</div>
+      <div class="muted">{{claimant_payment_en}}</div>
+    </div>
+    <div class="card">
+      <h2>付款方 Payer</h2>
+      <div class="name">{{payer_name}}</div>
+      <div>{{payer_description_zh}}</div>
+      <div class="muted">{{payer_description_en}}</div>
+    </div>
+    <div class="card">
+      <h2>事由 Purpose</h2>
+      <div>{{business_purpose}}</div>
+      <!-- 没有申报备注时删掉下一行 -->
+      <div>申报备注 Note: {{claim_note}}</div>
+      <!-- 没有申报费用日期时删掉下一行 -->
+      <div class="muted">申报费用日期 Expense date on the form: {{form_expense_date}}</div>
+    </div>
+    <div class="card">
+      <h2>批准 Approval</h2>
+      <div>{{approval_channel}}</div>
+      <!-- 没有申报金额时删掉下一行 -->
+      <div>申报金额 Submitted: {{currency}} {{submitted_amount}}</div>
+      <div class="muted">{{approval_detail}}</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">#</th>
+        <th style="width:22%">支付时间<br/>Paid at (UTC+8)</th>
+        <th>收款方与账单说明<br/>Payee and description on the bill</th>
+        <th class="num" style="width:16%">实付 {{currency}}<br/>Amount paid</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{line_rows}}
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="notes">
+      <b>核对与说明 Reconciliation</b>
+      <ol>
+        {{note_items}}
+      </ol>
+    </div>
+    <div class="sum">
+      <div class="row"><span>订单合计</span><span>{{order_total}}</span></div>
+      <div class="row"><span>立减</span><span>{{discount_total}}</span></div>
+      <div class="row"><span>实付合计</span><span>{{paid_total}}</span></div>
+      <!-- 没有申报金额时删掉下一行。已批准时标签用「已批准申报」，未批准时用「申报金额」。 -->
+      <div class="row"><span>{{submitted_row_label}}</span><span>{{submitted_amount}}</span></div>
+      <div class="row due"><span>应付 {{claimant_name}}</span><span>{{payable}}</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="sign">
+      <strong>报销人 Claimant</strong>
+      {{claimant_name}}
+    </div>
+    <div class="sign">
+      <strong>渠道批准 Channel approval</strong>
+      {{sign_approval}}
+    </div>
+    <div class="sign">
+      <strong>{{payer_name}} 付款确认 Payment</strong>
+      {{sign_payment}}
+    </div>
+  </footer>
+</div>
+</body>
+</html>

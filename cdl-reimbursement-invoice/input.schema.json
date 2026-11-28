@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdl.local/schemas/reimbursement-invoice-input.json",
+  "title": "CDL reimbursement invoice facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claimant_name", "lines"],
+  "properties": {
+    "issue_date": {
+      "type": "string",
+      "description": "开具日期，YYYY-MM-DD，亚洲/上海。缺省则用生成当天。",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "invoice_suffix": {
+      "type": "string",
+      "description": "发票编号末段。缺省时由 claimant_name 的拉丁文首字母生成，例如 Adam Zheng -> AZ。"
+    },
+    "claimant_name": { "type": "string" },
+    "payer_name": { "type": "string", "default": "CDL" },
+    "payer_description_zh": { "type": "string" },
+    "payer_description_en": { "type": "string" },
+    "business_purpose": { "type": "string" },
+    "claim_note": { "type": "string" },
+    "form_expense_date": {
+      "type": ["string", "null"],
+      "description": "申报单上的费用日期。它不是支付时间。"
+    },
+    "currency": { "type": "string", "default": "CNY" },
+    "submitted_amount": { "type": ["number", "null"] },
+    "approved": { "type": "boolean", "default": false },
+    "approved_amount": {
+      "type": ["number", "null"],
+      "description": "已批准金额。approved 为 true 且此处为空时，视为等于 submitted_amount。"
+    },
+    "approval_channel": { "type": "string" },
+    "approval_date": { "type": ["string", "null"] },
+    "approval_note": { "type": "string" },
+    "pay_to_account": {
+      "type": ["string", "null"],
+      "description": "报销人收款账号。没有就留空，发票写「账号以备案信息为准」。"
+    },
+    "source": {
+      "type": "string",
+      "description": "账单来源，例如「支付宝」或「微信支付」。",
+      "default": "支付宝"
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/line" }
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paid_at", "legal_payee", "amount_paid", "status"],
+      "properties": {
+        "paid_at": {
+          "type": "string",
+          "description": "账单上的支付时间，带 +08:00，不要再做时区换算。"
+        },
+        "legal_payee": {
+          "type": "string",
+          "description": "收款方全称。"
+        },
+        "merchant_display": {
+          "type": "string",
+          "description": "账单顶部商户名。与收款方全称相同时可省略。"
+        },
+        "description": {
+          "type": "string",
+          "description": "商品说明。与商户名相同时可省略。"
+        },
+        "user_category": {
+          "type": "string",
+          "description": "支付宝里用户可改的账单分类。这不是商户类别码。"
+        },
+        "user_note": { "type": "string", "description": "用户备注。" },
+        "order_amount": {
+          "type": ["number", "null"],
+          "description": "订单金额。账单没有这一行时留空，计算时改用 amount_paid。"
+        },
+        "discount_amount": { "type": "number", "default": 0 },
+        "discount_label": {
+          "type": "string",
+          "description": "立减名称，例如「建设银行立减」或「遇财神立减」。"
+        },
+        "amount_paid": {
+          "type": "number",
+          "description": "实付，写成正数。"
+        },
+        "payment_method": {
+          "type": "string",
+          "description": "付款方式原文，例如「建设银行储蓄卡(8188)」。"
+        },
+        "status": { "type": "string" },
+        "acquirer": { "type": "string" },
+        "clearing": { "type": "string" },
+        "payee_business_note": {
+          "type": "string",
+          "description": "只有已经核对过的经营范围才填写。不要凭公司名字猜测。"
+        },
+        "ignore_banners": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "账单上的推荐或通知文案，例如「你的信用卡账单有变动」。这些不是付款方式。"
+        }
+      }
+    }
+  }
+}
