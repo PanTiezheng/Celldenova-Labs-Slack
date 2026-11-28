@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>CDL 报销发票 CDL-EXP-20261128-AZ</title>
+<style>
+  @page { size: A4; margin: 12mm 12mm 12mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+    color: #1c2430;
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+  .page { width: 186mm; margin: 0 auto; }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2.5px solid #0f2744;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+  .brand-kicker {
+    letter-spacing: 0.14em;
+    font-size: 9px;
+    color: #8a6a2f;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 2px 0 0;
+    font-size: 20px;
+    line-height: 1.2;
+    color: #0f2744;
+    font-weight: 700;
+  }
+  .subhead { margin-top: 2px; color: #3d4b5c; font-size: 11px; }
+  .meta { text-align: right; font-size: 10.5px; line-height: 1.55; }
+  .meta b { color: #0f2744; font-weight: 700; }
+  .banner {
+    background: #f4f1e8;
+    color: #6b5420;
+    border: 1px solid #e4d7b4;
+    padding: 6px 8px;
+    margin-bottom: 10px;
+    font-size: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .card {
+    border: 1px solid #d7dee8;
+    border-radius: 4px;
+    padding: 7px 9px;
+    min-height: 78px;
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b7785;
+    font-weight: 700;
+  }
+  .card .name { font-size: 13px; font-weight: 700; color: #0f2744; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left;
+    background: #0f2744;
+    color: #fff;
+    font-weight: 600;
+    font-size: 9.5px;
+    padding: 5px 6px;
+  }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+  td {
+    vertical-align: top;
+    padding: 6px 6px;
+    border-bottom: 1px solid #e4e9f0;
+    font-size: 10px;
+  }
+  tr:nth-child(even) td { background: #f7f9fb; }
+  .muted { color: #5c6b7a; font-size: 9.5px; }
+  .totals {
+    margin-top: 8px;
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 8px;
+  }
+  .notes { font-size: 9.5px; color: #3d4b5c; }
+  .notes ol { margin: 4px 0 0; padding-left: 16px; }
+  .notes li { margin-bottom: 3px; }
+  .sum {
+    border: 1px solid #d7dee8;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .sum row, .sum .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    border-bottom: 1px solid #e4e9f0;
+  }
+  .sum .row:last-child { border-bottom: 0; }
+  .sum .due {
+    background: #0f2744;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 7px 8px;
+  }
+  footer {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .sign {
+    border-top: 1px solid #c5ced8;
+    padding-top: 4px;
+    min-height: 42px;
+    font-size: 9.5px;
+    color: #5c6b7a;
+  }
+  .sign strong { display: block; color: #1c2430; font-size: 10.5px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="brand-kicker">CDL · Accounts payable</div>
+      <h1>费用报销发票</h1>
+      <div class="subhead">Expense reimbursement invoice</div>
+    </div>
+    <div class="meta">
+      <div>发票编号 Invoice no. <b>CDL-EXP-20261128-AZ</b></div>
+      <div>开具日期 Issue date <b>2026-11-28</b></div>
+      <div>币种 Currency <b>CNY 人民币</b></div>
+      <div>状态 Status <b>已批准 Approved</b></div>
+    </div>
+  </header>
+
+  <div class="banner">
+    本文件是根据支付宝支付记录整理的内部报销发票，供 CDL 向 Adam Zheng 支付已批准的差旅费用。它不是中国增值税发票，不能作为进项抵扣凭证。
+    This is an internal reimbursement invoice compiled from Alipay payment records. It is not a PRC VAT fapiao.
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>收款人 Claimant</h2>
+      <div class="name">Adam Zheng</div>
+      <div>个人垫付，建设银行储蓄卡尾号 8188</div>
+      <div class="muted">Personal out-of-pocket · CCB debit ···8188 · 四笔均为交易成功</div>
+    </div>
+    <div class="card">
+      <h2>付款方 Payer</h2>
+      <div class="name">CDL</div>
+      <div>生化设计与蛋白质 Binder / 纳米抗体 AI 设计平台</div>
+      <div class="muted">Biochemical design and protein-binder / nanobody AI platform</div>
+    </div>
+    <div class="card">
+      <h2>事由 Purpose</h2>
+      <div>Business Travel &amp; Accommodation</div>
+      <div>申报备注 Note: trip to China (food)</div>
+      <div class="muted">申报费用日期 Expense date on the form: 2026-11-27</div>
+    </div>
+    <div class="card">
+      <h2>批准 Approval</h2>
+      <div>#reimbursement-application</div>
+      <div>申报金额 Submitted: CNY 3,525.00</div>
+      <div class="muted">2026-11-28 批准。审批人已点击 Approve。</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:6%">#</th>
+        <th style="width:22%">支付时间<br/>Paid at (UTC+8)</th>
+        <th>收款方与账单说明<br/>Payee and description on the bill</th>
+        <th class="num" style="width:16%">实付 CNY<br/>Amount paid</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>2026-11-26<br/>19:46:45</td>
+        <td>
+          上海佳莉雅企业管理有限公司苏州园区分公司
+          <div class="muted">账单商户：苏州佳莉雅企业管理有限公司。商品说明同商户名。用户分类：餐饮美食。备注：food。未见立减。</div>
+        </td>
+        <td class="num">1,000.00</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>2026-11-26<br/>22:56:39</td>
+        <td>
+          上海佳莉雅企业管理有限公司
+          <div class="muted">商品说明：经营码交易。订单金额 1,380.00，遇财神立减 0.03。用户分类：餐饮美食。备注：food。</div>
+        </td>
+        <td class="num">1,379.97</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>2026-11-28<br/>17:26:08</td>
+        <td>
+          上海御寰实业发展有限公司第一分公司
+          <div class="muted">账单商户：上海浦东机场假日酒店。商品说明：店消费。订单金额 992.50，建设银行立减 0.10。用户分类：酒店旅游。备注：hotel。</div>
+        </td>
+        <td class="num">992.40</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>2026-11-28<br/>18:59:09</td>
+        <td>
+          上海御寰实业发展有限公司第一分公司
+          <div class="muted">账单商户：上海浦东机场假日酒店。订单金额 153.00，建设银行立减 0.10。用户分类：酒店旅游。备注：food。</div>
+        </td>
+        <td class="num">152.90</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="totals">
+    <div class="notes">
+      <b>核对与说明 Reconciliation</b>
+      <ol>
+        <li>订单金额合计 3,525.50，银行及活动立减 0.23，实付合计 3,525.27。申报并批准的金额是 3,525.00，本发票按批准金额支付，差额 0.27 不在本次支付范围内。</li>
+        <li>第 1、2 笔的用户分类和备注是 food。收款方对外经营的是佳莉雅水疗、美容和养生（RE Wellness），不是餐厅。请财务按差旅政策确认后支付。</li>
+        <li>第 3、4 笔收款方是假日酒店的运营主体。第 3 笔说明为店消费、备注 hotel；第 4 笔备注 food。申报日期是 11 月 27 日，四笔实际支付落在 11 月 26 日和 11 月 28 日。</li>
+        <li>四笔均以同一张个人储蓄卡支付，状态为交易成功。其中三笔显示收单机构为中国银行银行卡中心、清算机构为中国银联。线程未提供 Adam Zheng 的收款账号，请付至其备案账户。</li>
+      </ol>
+    </div>
+    <div class="sum">
+      <div class="row"><span>订单合计</span><span>3,525.50</span></div>
+      <div class="row"><span>立减</span><span>0.23</span></div>
+      <div class="row"><span>实付合计</span><span>3,525.27</span></div>
+      <div class="row"><span>已批准申报</span><span>3,525.00</span></div>
+      <div class="row due"><span>应付 Adam Zheng</span><span>3,525.00</span></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="sign">
+      <strong>报销人 Claimant</strong>
+      Adam Zheng
+    </div>
+    <div class="sign">
+      <strong>渠道批准 Channel approval</strong>
+      Approved 2026-11-28
+    </div>
+    <div class="sign">
+      <strong>CDL 付款确认 Payment</strong>
+      账号以备案信息为准
+    </div>
+  </footer>
+</div>
+</body>
+</html>
