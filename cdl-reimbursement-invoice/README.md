@@ -27,7 +27,7 @@ google-chrome --headless --disable-gpu --no-sandbox --no-pdf-header-footer \
 
 字体栈是 `"WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif`。没有这些字体时，换成 Noto Sans CJK，不要改其余 CSS。
 
-6. **必须把 PDF 上传到触发任务的 Slack 消息列（线程）回复中**，作为文件附件。只发文字说明、PR 链接或仓库路径不算交付完成。用户明确说「先不要传」时可以跳过，但默认必须上传。细节见 `PROMPT.md` 的「交付到 Slack」一节。
+6. **必须把 PDF 上传到触发任务的 Slack 消息列（线程）回复中**，作为文件附件。只发文字说明、PR 链接或仓库路径不算交付完成。用户明确说「先不要传」时可以跳过，但默认必须上传。细节见 `PROMPT.md` 的「交付到 Slack」一节。若上传报频道找不到，先读 `SLACK_UPLOAD.md`：多半是 Slack MCP 登错了工作区，而不是频道没加 Cursor 机器人。
 
 ## 模型必须守住的结果
 
